@@ -1,0 +1,97 @@
+/* _base.css */
+/* Contiene reseteos, @font-face y estilos base para etiquetas HTML */
+
+/* --- Fuentes utilizadas --- */
+/* NOTA: Asegúrate que las rutas de fuente sean correctas desde la ubicación del CSS */
+/* Asumiendo que 'assets' está en la raíz, ../assets/ es correcto desde /styles/ */
+@font-face {
+  font-family: "Lora", sans-serif;
+  font-weight: 700; /* Corregido: El archivo es Bold */
+  font-style: normal;
+  src: url('../assets/fonts/Lora/Lora-Bold.ttf');
+}
+
+@font-face {
+  font-family: "Lora", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  src: url('../assets/fonts/Lora/Lora-Regular.ttf');
+}
+
+@font-face {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700; /* Corregido: El archivo es Bold */
+  font-style: normal;
+  src: url('../assets/fonts/Roboto_Serif/RobotoSerif-Bold.ttf');
+}
+
+@font-face {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  src: url('../assets/fonts/Roboto_Serif/RobotoSerif-Regular.ttf');
+}
+
+/* Reset general */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulo);
+}
+
+p {
+  font-family: var(--fuente-parrafo);
+  font-size: var(--fuente-p-size);
+}
+
+/* Reset para listas */
+ul {
+  list-style: none; /* quita viñetas predeterminadas */
+}
+
+/* Estilos base para el body */
+body {
+  font-family: var(--fuente-parrafo);
+  font-size: var(--fuente-p-size);
+  color: var(--color-oscuro);
+  line-height: 1.6;
+  background-color: var(--color-blanco);
+}
+
+/* contenedor para centrar contenido máximo a 980px */
+.container {
+  max-width: var(--max-container-width); /* Ancho máximo */
+  margin: 0 auto; /* centrar en horizontal */
+  padding: 0 15px; /* espacio lateral */
+}
+
+/* --- Estilos de contenido de Artículo de Unidad --- */
+.unit-content h2 {
+  font-size: var(--fuente-h2-size);
+  color: var(--color-principal);
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.unit-content p {
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+/* Reseteo para listas de descripción */
+dl, dt, dd {
+  margin: 0;
+  padding: 0;
+}
+
+dt {
+  font-weight: 700; /* 'bold' es 700 */
+}

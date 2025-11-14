@@ -1,0 +1,645 @@
+/* _layout.css */
+/* Contiene la estructura principal: Header, Nav, Main, Footer y Media Queries de layout */
+
+/* --- HEADER --- */
+header {
+  width: 100%;
+  background-color: var(--color-principal);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  height: 40px;
+}
+
+.header-top .logo img {
+  max-height: 25px;
+}
+
+.header-top .button-help img {
+  width: 25px;
+  height: 25px;
+}
+
+.header-top .button-help {
+  display: inline-flex;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Segunda fila del header: Menú de Navegación */
+.header-nav {
+  background-color: var(--color-gris);
+  height: 80px;
+}
+
+/* Menú de Navegación */
+nav {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--grid-gap);
+}
+
+nav>ul {
+  display: contents;
+}
+
+nav>ul>li {
+  position: relative;
+  z-index: 2;
+}
+
+nav>ul>li>a {
+  display: block;
+  padding: 27px 10px;
+  background-color: var(--color-secundario);
+  font-weight: 500;
+  text-align: center;
+  font-family: var(--fuente-titulo);
+  color: var(--color-gris);
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+/* Estado :hover y .active */
+nav>ul>li>a:hover,
+nav>ul>li>a:focus,
+nav>ul>li.active>a {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  font-weight: 600;
+}
+
+/* Submenús de primer y segundo nivel */
+nav ul li ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  display: none;
+  min-width: 160px;
+  background-color: var(--color-oscuro);
+}
+
+nav ul li:hover>ul,
+nav ul li:focus-within>ul {
+  display: block;
+}
+
+/* Enlaces de submenús */
+nav ul li ul li a {
+  display: block;
+  padding: 10px 15px;
+  font-weight: 500;
+  color: var(--color-blanco);
+  border-bottom: 1px solid var(--color-principal);
+  background-color: transparent;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  font-family: var(--fuente-titulo);
+}
+
+nav ul li ul li:last-child a {
+  border-bottom: none;
+}
+
+nav ul li ul li a:hover,
+nav ul li ul li a:focus {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+}
+
+/* Tercer nivel de submenú */
+nav ul li ul li ul {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  display: none;
+  min-width: 140px;
+  background-color: var(--color-oscuro);
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+nav ul li ul li:hover>ul,
+nav ul li ul li:focus-within>ul {
+  display: block;
+}
+
+/* --- MAIN --- */
+main {
+  /* Añadimos un min-height para que el footer no se suba en páginas vacías */
+  min-height: calc(100vh - 80px - 40px - 200px);
+  /* Altura de la ventana - header - footer (aprox) */
+}
+
+/* Contenedor principal de secciones, para aplicar espaciado y centrado */
+.main-content-area {
+  padding: 40px 15px;
+  /* Espaciado interno */
+  display: flex;
+  /* Flex para las secciones apiladas */
+  flex-direction: column;
+  gap: 40px;
+  /* Espacio entre secciones */
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+  position: relative;
+  background-color: color-mix(in srgb, var(--color-principal) 85%, transparent);
+  /* Color base, la imagen de fondo irá aquí */
+  color: var(--color-blanco);
+  padding: 60px 0;
+  overflow: hidden;
+  /* Asegura que los puntos no se salgan */
+}
+
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-text {
+  flex: 2;
+  /* Ocupa más espacio */
+  text-align: center;
+}
+
+.hero-title {
+  font-size: var(--fuente-h1-size);
+  margin-bottom: 10px;
+  color: var(--color-blanco);
+}
+
+.hero-subtitle {
+  font-size: var(--fuente-h2-size);
+  color: var(--color-blanco);
+  font-family: var(--fuente-parrafo);
+  /* Mantener la fuente de párrafo para subtítulos */
+}
+
+.hero-image {
+  flex: 1;
+  /* Ocupa menos espacio */
+  text-align: right;
+  /* Centra la imagen del robot */
+}
+
+.hero-image .robot-img {
+  max-width: 250px;
+  /* Tamaño del robot */
+  height: auto;
+  display: block;
+  /* Elimina espacio extra debajo de la imagen */
+  margin-left: auto;
+  /* Centrar la imagen en su contenedor */
+}
+
+/* Fondo de puntos */
+.hero-dots-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/images/dots-pattern.svg');
+  /* RUTA AL FONDO DE PUNTOS */
+  background-repeat: repeat;
+  opacity: 0.1;
+  /* Transparencia para que no opaque el contenido */
+  z-index: 1;
+  pointer-events: none;
+  /* Asegura que no interfiera con interacciones */
+}
+
+/* --- SECCIÓN BIENVENIDA --- */
+.welcome-section {
+  max-width: var(--max-container-width);
+  background-color: var(--color-gris);
+  padding: 40px 0;
+  text-align: center;
+
+  margin: 0 auto;
+}
+
+.welcome-box {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  padding: 30px;
+  border-radius: 0;
+  /* <-- CAMBIADO DE 8px A 0 */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin-top: -80px;
+  /* Efecto de superposición */
+  position: relative;
+  z-index: 20;
+}
+
+.welcome-title {
+  font-family: var(--fuente-titulo);
+  font-size: var(--fuente-h2-size);
+  margin-bottom: 15px;
+  color: var(--color-blanco);
+}
+
+.welcome-text {
+  font-size: var(--fuente-p-size);
+  color: var(--color-blanco);
+  line-height: 1.8;
+}
+
+/* --- SECCIONES DE CONTENIDO GENERAL --- */
+.objectives-section,
+.thematic-content-section {
+  background-color: var(--color-blanco);
+  padding: 20px 0;
+
+  
+}
+
+.objectives-section h2,
+.thematic-content-section h2 {
+  font-size: var(--fuente-h2-size);
+  color: var(--color-oscuro);
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--color-acento);
+  padding-bottom: 10px;
+}
+
+.objectives-section h3,
+.thematic-content-section h3 {
+  font-size: var(--fuente-h3-size);
+  color: var(--color-principal);
+  margin-top: 25px;
+  margin-bottom: 15px;
+}
+
+.objectives-section ul {
+  list-style: disc;
+  margin-left: 20px;
+  line-height: 1.8;
+}
+
+.objectives-section ul li {
+  margin-bottom: 8px;
+  font-size: var(--fuente-p-size);
+}
+
+.thematic-unit ul {
+  list-style: none;
+  /* Sin viñetas, pero con indentación */
+  margin-left: 20px;
+  line-height: 1.8;
+}
+
+.thematic-unit ul li {
+  margin-bottom: 5px;
+  font-family: var(--fuente-parrafo);
+  font-size: var(--fuente-p-size);
+}
+
+.thematic-unit ul li:before {
+  content: "•";
+  /* Custom bullet */
+  color: var(--color-secundario);
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+/* --- SECCIÓN TARJETAS DE ACTIVIDAD --- */
+.activities-summary-section {
+  padding: 40px 0;
+  background-color: var(--color-gris);
+}
+
+.activity-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  /* 3 columnas en desktop, adaptativo */
+  gap: 30px;
+}
+
+/* --- FOOTER (se mantiene igual) --- */
+footer {
+  width: 100%;
+  background-color: var(--color-oscuro);
+  color: var(--color-blanco);
+  padding: 20px 0 0 0;
+  position: relative;
+  margin-top: 50px;
+}
+
+.footer-container {
+  max-width: var(--max-container-width);
+  margin: 0 auto;
+  padding: 0 15px;
+  background-color: var(--color-oscuro);
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--grid-gap);
+  margin-bottom: 20px;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+  color: var(--color-acento);
+}
+
+.footer-column p {
+  font-size: var(--fuente-p-size-small);
+}
+
+.footer-column p a {
+  color: aliceblue;
+  transition: color 0.3s ease;
+}
+
+.footer-column p a:hover {
+  color: var(--color-acento);
+}
+
+.footer-social {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.footer-social img {
+  width: 22px;
+  height: 22px;
+  margin: 0 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.footer-social img:hover {
+  transform: scale(1.2);
+}
+
+.footer-divider {
+  border-top: 1px solid var(--color-secundario);
+  margin: 20px 0;
+}
+
+.footer-logos {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.footer-logos img {
+  max-height: 40px;
+}
+
+.footer-credits {
+  text-align: center;
+  font-size: 0.8rem;
+  margin-top: 20px;
+  background-color: var(--color-principal);
+  padding: 15px 0;
+  color: var(--color-blanco);
+}
+
+.footer-credits a {
+  color: var(--color-blanco);
+  text-decoration: underline;
+}
+
+.footer-credits a:visited {
+  color: var(--color-blanco);
+}
+
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .header-nav {
+    height: auto;
+  }
+
+  nav {
+    display: block;
+  }
+
+  nav>ul>li {
+    width: 100%;
+  }
+
+  nav>ul>li>a {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--color-principal);
+    text-align: left;
+  }
+
+  nav ul li ul {
+    position: static;
+    display: none;
+    min-width: auto;
+    background-color: var(--color-oscuro);
+    box-shadow: none;
+  }
+
+  nav ul li:hover>ul,
+  nav ul li:focus-within>ul {
+    display: block;
+  }
+
+  nav ul li ul li ul {
+    position: static;
+    display: none;
+    min-width: auto;
+    background-color: var(--color-oscuro);
+    box-shadow: none;
+  }
+
+  nav ul li ul li:hover>ul,
+  nav ul li ul li:focus-within>ul {
+    display: block;
+  }
+
+  .footer-columns {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-column {
+    min-width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .footer-logos {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Responsive para Hero Section */
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .hero-image {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .hero-image .robot-img {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+  }
+
+  .welcome-title {
+    font-size: 1.5rem;
+  }
+
+  .welcome-text {
+    font-size: 0.95rem;
+  }
+}
+
+/* --- LAYOUT DE PÁGINA DE UNIDAD --- */
+
+/* Hero de la Unidad (barra azul superior) */
+.unit-hero-section {
+  background-color: var(--color-principal);
+  color: var(--color-blanco);
+  padding: 30px 0;
+}
+
+.unit-hero-section h1 {
+  font-size: var(--fuente-h1-size);
+  color: var(--color-blanco);
+  margin-bottom: 20px;
+}
+
+.unit-description-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  /* Columna de título y columna de descripción */
+  gap: 10px 20px;
+  /* Espacio vertical y horizontal */
+  font-size: var(--fuente-p-size-small);
+}
+
+.unit-description-list dt {
+  color: var(--color-acento);
+  /* Color de acento para los títulos */
+}
+
+/* Bloque de contenido (Texto + Imagen) */
+.media-content-block {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.media-content-text {
+  flex: 1;
+}
+
+.media-content-image {
+  flex: 1;
+  text-align: center;
+}
+
+.media-content-image img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-gris-bordes);
+}
+
+/* Modificador para invertir el orden */
+.media-content-block--reverse {
+  flex-direction: row-reverse;
+}
+
+/* Bloque de contenido (Video) */
+.video-content-block {
+  margin-bottom: 40px;
+}
+
+.video-responsive-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  /* Proporción 16:9 */
+  height: 0;
+  overflow: hidden;
+  margin-bottom: 15px;
+  border: 1px solid var(--color-gris-bordes);
+}
+
+.video-responsive-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Título de sección verde (Actividades y Evaluación) */
+.section-title {
+  padding: 15px 20px;
+  font-size: var(--fuente-h3-size);
+}
+
+.section-title--green {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+}
+
+/* Navegación de la Unidad (Botones Anterior/Siguiente) */
+.unit-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-gris-bordes);
+}
+
+/* --- RESPONSIVE LAYOUT UNIDAD --- */
+@media (max-width: 900px) {
+  /* ... (media queries existentes del nav/footer) ... */
+
+  /* Apila los bloques de texto/imagen en móvil */
+  .media-content-block,
+  .media-content-block--reverse {
+    flex-direction: column;
+  }
+}

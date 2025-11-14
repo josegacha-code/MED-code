@@ -1,0 +1,36 @@
+/* _variables.css */
+/* Contiene todas las variables CSS globales (colores, fuentes, tamaños) */
+
+:root {
+  /* --- Paleta de colores --- */
+  --color-principal: #382fe0;
+  --color-secundario: #e0702f;
+  --color-acento: #4de02e;
+  --color-blanco: #ffffff;
+  --color-oscuro: #222932;
+  --color-gris: #f4f6f9;
+
+  /* --- Nuevos colores de Unidad 1 --- */
+  --color-fondo-quiz: #FFFBEA;
+  --color-gris-bordes: #DFDFDF;
+  --color-feedback-error: #D9534F;
+  --color-feedback-success: #5CB85C;
+  --color-boton-secundario: #6C757D;
+  --color-boton-secundario-hover: #5A6268;
+
+  /* --- Tipos fuentes --- */
+  --fuente-titulo: 'Lora', sans-serif;
+  --fuente-parrafo: 'Roboto', sans-serif;
+
+  /* --- Tamaños fuentes --- */
+  --fuente-h1-size: 2rem;
+  --fuente-h2-size: 1.75rem;
+  --fuente-h3-size: 1.5rem;
+  --fuente-h4-size: 1rem;
+  --fuente-p-size: 1rem;
+  --fuente-p-size-small: 0.9rem;
+
+  /* --- Tamaños y espacios --- */
+  --max-container-width: 980px;
+  --grid-gap: 0;
+}

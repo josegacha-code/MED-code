@@ -1,0 +1,12 @@
+/* /styles/main.css */
+
+/*
+ * Este archivo no contiene estilos, solo importa los parciales.
+ * El orden es importante: de lo más general a lo más específico.
+ */
+
+@import '/styles/_variables.css';
+@import '/styles/_pages.css';
+@import '/styles/_layout.css';
+@import '/styles/_components.css';
+@import '/styles/normalize.css';

@@ -1,0 +1,204 @@
+/* _components.css */
+/* Contiene estilos para componentes reutilizables: botones, tarjetas */
+
+/* --- Botón Genérico --- */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--color-acento);
+  color: var(--color-blanco);
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  border: none;
+  border-radius: 0; /* <-- AÑADIDO */
+  cursor: pointer;
+  font-family: var(--fuente-parrafo);
+  font-weight: 600;
+}
+
+.btn:hover {
+  background-color: var(--color-secundario);
+}
+
+/* --- Botón de Ayuda (específico del header) --- */
+.button-help {
+  padding: 12px 60px;
+  background-color: var(--color-acento);
+  color: var(--color-oscuro);
+  font-weight: 600;
+  border: none;
+  border-radius: 0; /* <-- AÑADIDO */
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, font-weight 0.3s ease;
+  width: 160px;
+  height: 40px;
+}
+
+.button-help:hover {
+  background-color: var(--color-blanco);
+  font-weight: 700;
+}
+
+/* --- Iconos Creative Commons (del footer) --- */
+.cc-icon {
+  max-width: 1em;
+  max-height: 1em;
+  margin-left: .2em;
+  vertical-align: middle;
+}
+
+/* --- Tarjeta de Actividad (activity-card) --- */
+.activity-card {
+  background-color: var(--color-blanco);
+  padding: 30px;
+  border-radius: 0; /* <-- CAMBIADO DE 8px A 0 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+  margin-bottom: 20px;
+}
+
+.card-icon img {
+  width: 60px; /* Tamaño de los íconos */
+  height: 60px;
+  color: var(--color-acento); /* Si fueran SVG y permitieran color con CSS */
+}
+
+.activity-card h3 {
+  font-family: var(--fuente-titulo);
+  font-size: var(--fuente-h3-size);
+  color: var(--color-principal);
+  margin-bottom: 15px;
+}
+
+.activity-card p {
+  font-size: var(--fuente-p-size);
+  color: var(--color-oscuro);
+  line-height: 1.7;
+}
+
+/* --- Texto resaltado --- */
+.highlight-text {
+  color: var(--color-principal);
+  font-weight: 600;
+}
+
+/* --- COMPONENTES DE UNIDAD 1 --- */
+
+/* Botón Secundario (Gris) */
+.btn--secondary {
+  background-color: var(--color-boton-secundario);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-boton-secundario-hover);
+}
+
+/* Caja de Actividad/Evaluación */
+.activity-box {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-gris-bordes);
+  border-top: none; /* Se une con la barra de título verde */
+  padding: 30px;
+}
+
+.activity-box h3 {
+  font-size: var(--fuente-h3-size);
+  color: var(--color-oscuro);
+  margin-bottom: 15px;
+}
+
+/* Modificador para fondo claro (quiz) */
+.activity-box--light-bg {
+  background-color: var(--color-fondo-quiz);
+}
+
+/* Placeholder para actividad interactiva */
+.activity-placeholder {
+  background-color: var(--color-gris);
+  border: 2px dashed var(--color-gris-bordes);
+  padding: 40px;
+  text-align: center;
+  color: #777;
+  font-family: var(--fuente-parrafo);
+  margin-top: 20px;
+}
+
+/* Contenedor de botones de actividad */
+.activity-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* Formulario de Quiz */
+.quiz-form {
+  margin-top: 20px;
+}
+
+.quiz-question {
+  border: none; /* Reemplaza el borde de fieldset */
+  padding: 0;
+  margin: 0 0 30px 0;
+}
+
+.quiz-question legend {
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: var(--fuente-parrafo);
+  margin-bottom: 15px;
+  padding: 0;
+  width: 100%;
+}
+
+.quiz-options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.quiz-options li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.quiz-options input[type="radio"],
+.quiz-options input[type="checkbox"] {
+  margin-right: 10px;
+  /* Estilos modernos (opcional) */
+  accent-color: var(--color-principal); 
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.quiz-options label {
+  font-family: var(--fuente-parrafo);
+}
+
+/* Retroalimentación del Quiz (oculto por defecto) */
+.quiz-feedback {
+  display: none; /* Se mostrará con JS */
+  margin-top: 10px;
+  padding: 10px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  background-color: var(--color-feedback-error);
+  color: var(--color-blanco);
+  border-color: var(--color-feedback-error);
+}
+
+.quiz-feedback--correct {
+  background-color: var(--color-feedback-success);
+  border-color: var(--color-feedback-success);
+}
